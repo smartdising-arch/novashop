@@ -133,7 +133,7 @@
 
     offers(main) {
       const email = cfg.contactEmail || (/^[^\s@]+@[^\s@]+$/.test(live.supportContact) ? live.supportContact : '');
-      const wa = String(cfg.contactWhatsapp || '').replace(/\D/g, '');
+      const wa = String(cfg.contactWhatsapp || (/^\+?[\d\s()-]{8,20}$/.test(live.supportContact) ? live.supportContact : '')).replace(/\D/g, '');
       main.innerHTML = `<section class="head"><h1>${t('offTitle')}</h1><p class="sub">${t('offSub')}</p></section>
         <section>${live.offers.length ? `<div class="offers">${offerCards()}</div>` : `<p class="empty reveal">🎁 ${t('offNone')}</p>`}</section>
         <section id="quote"><h2 class="reveal">${t('quote')}</h2><form class="form reveal">
