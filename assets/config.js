@@ -9,6 +9,6 @@ window.NOVA_SITE = {
     windows: '',
     android: '',
     ios: '',
-    web: ''
+    web: 'https://nova-shop-qgl8.onrender.com'
   }
 };
