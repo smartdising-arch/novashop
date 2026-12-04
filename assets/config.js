@@ -2,7 +2,7 @@
    payment methods, downloads and videos come live from NOVA Control and override the values below.
    The server must list this site's origin in its CORS_ORIGINS variable. */
 window.NOVA_SITE = {
-  apiBase: '',              // e.g. 'https://nova-shop.onrender.com'
+  apiBase: 'https://nova-shop-qgl8.onrender.com',              // e.g. 'https://nova-shop.onrender.com'
   contactEmail: '',         // public sales address
   contactWhatsapp: '',      // international format, digits only
   downloads: {              // HTTPS links; empty = "coming soon"
