@@ -37,7 +37,8 @@
     pay: ['طرق الدفع', 'Payment methods', 'Moyens de paiement'], payNone: ['تظهر طرق الدفع هنا فور نشرها من لوحة التحكم.', 'Payment methods appear here once published.', 'Les moyens de paiement apparaîtront ici.'],
     activate: ['بعد الدفع تستلم سيريالاً بصيغة NOVA-XXXXX وتدخله في: الإعدادات ← الاشتراك.', 'After payment you receive a NOVA-XXXXX serial; enter it under Settings → Subscription.', 'Après paiement, saisissez votre clé NOVA-XXXXX dans Réglages → Abonnement.'],
     month: ['شهرياً', 'per month', 'par mois'], year: ['سنوياً', 'per year', 'par an'],
-    theme: ['تبديل المظهر', 'Toggle theme', 'Changer de thème'], menu: ['القائمة', 'Menu', 'Menu'],
+    withSound: ['شاهد الفيلم بالصوت', 'Watch with sound', 'Regarder avec le son'], realTab: ['من داخل التطبيق', 'Inside the app', 'Dans l’application'], animTab: ['شرح متحرك لكل فرع', 'Animated, section by section', 'Animation par rubrique'],
+    screens: ['شاشات حقيقية من البرنامج', 'Real screens from the program', 'De vrais écrans du logiciel'], demoNote: ['البيانات الظاهرة بيانات تجريبية.', 'The data shown is sample data.', 'Les données affichées sont fictives.'], menu: ['القائمة', 'Menu', 'Menu'],
     foot: ['برنامج واحد لإدارة تجارتك.', 'One program to run your business.', 'Un logiciel pour gérer votre activité.'],
     interval_month: ['شهرياً', 'per month', 'par mois'],
   };
@@ -52,6 +53,8 @@
   let cleanups = [];
 
   const videoFor = (id) => https(live.videos?.[id]?.[lang] || live.videos?.[id]?.default || '');
+  // Recorded inside the app, narrated in the visitor's language.
+  const clip = (id, ext = 'mp4') => `videos/${id}_${lang}.${ext}`;
   const player = (host, mod, opts = {}) => cleanups.push(window.NovaPlayer.mount(host, mod, { lang, li: li(), t, videoUrl: videoFor(mod.id), ...opts }));
   const money = (minor, cur) => { if (!Number(minor)) return t('free'); try { const f = new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang, { style: 'currency', currency: cur }); return f.format(minor / 10 ** f.resolvedOptions().maximumFractionDigits); } catch { return `${minor / 100} ${cur}`; } };
   const pick = (o) => (typeof o === 'string' ? o : o?.[lang] || o?.en || o?.ar || o?.fr || '');
@@ -63,15 +66,14 @@
       <button class="burger" aria-label="${t('menu')}" aria-expanded="false">☰</button>
       <nav>${links.map(([h, k]) => `<a href="${h}" ${page === k ? 'aria-current="page"' : ''}>${t(k)}</a>`).join('')}</nav>
       <div class="tools"><select aria-label="Language">${[['ar', 'العربية'], ['en', 'English'], ['fr', 'Français']].map(([v, n]) => `<option value="${v}" ${v === lang ? 'selected' : ''}>${n}</option>`).join('')}</select>
-      <button class="themebtn" aria-label="${t('theme')}">◐</button><a class="btn sm" href="download.html">${t('cta')}</a></div>`;
+      <a class="btn sm" href="download.html">${t('cta')}</a></div>`;
     $('#nav select').onchange = (e) => { lang = e.target.value; store('nova_site_lang', lang); render(); };
-    $('#nav .themebtn').onclick = () => { const n = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; document.documentElement.dataset.theme = n; store('nova_site_theme', n); };
     $('#nav .burger').onclick = (e) => e.currentTarget.setAttribute('aria-expanded', String($('#nav').classList.toggle('open')));
     $('#foot').innerHTML = `<div><b>NOVA SHOP</b><p>${t('foot')}</p></div><div>${links.map(([h, k]) => `<a href="${h}">${t(k)}</a>`).join('')}</div><div>© ${new Date().getFullYear()} NOVA SHOP</div>`;
   }
 
   const moduleCards = () => mods.map((m, n) => `<a class="mcard reveal tilt" style="--accent:${m.color};--d:${(n % 4) * .08}s" href="features.html#${m.id}">
-    <span class="ico">${m.icon}</span>${m.isNew ? `<em class="new">${t('newBadge')}</em>` : ''}<h3>${m.name[li()]}</h3><p>${m.tag[li()]}</p>
+    <span class="thumb"><img src="${clip(m.id, 'jpg')}" alt="" loading="lazy"></span><span class="ico">${m.icon}</span>${m.isNew ? `<em class="new">${t('newBadge')}</em>` : ''}<h3>${m.name[li()]}</h3><p>${m.tag[li()]}</p>
     <small>${m.subs.length} ${t('sections')} · ▶ ${t('watch')}</small></a>`).join('');
 
   const offerCards = () => live.offers.map((o) => `<article class="offer reveal tilt">${o.badge ? `<em class="ribbon">${esc(o.badge)}</em>` : ''}<h3>${esc(pick(o.title))}</h3><p>${esc(pick(o.body))}</p>
@@ -81,24 +83,25 @@
   const pages = {
     home(main) {
       const subs = mods.reduce((n, m) => n + m.subs.length, 0);
-      const tour = { id: 'tour', color: '#00A09D', name: ['جولة في البرنامج', 'Product tour', 'Visite guidée'], subs: mods.map((m) => [m.subs[0][0], m.name, m.tag]) };
       main.innerHTML = `<section class="hero"><div class="herotext"><span class="kicker">${t('heroKicker')}</span><h1>${t('heroA')}<span class="grad">${t('heroB')}</span></h1><p>${t('heroP')}</p>
         <div class="actions"><a class="btn big" href="download.html">⬇ ${t('cta')}</a><a class="btn big ghost" href="features.html">▶ ${t('lessons')}</a></div><small>${t('platforms')}</small></div>
-        <div class="heroart"><div class="float f1">🧾</div><div class="float f2">📦</div><div class="float f3">📊</div><div id="heroPlayer"></div></div></section>
+        <div class="heroart"><div class="film"><video id="promo" src="${clip('promo')}" poster="${clip('promo', 'jpg')}" autoplay muted loop playsinline preload="metadata"></video><button class="btn sound">🔊 ${t('withSound')}</button></div></div></section>
         <div class="marquee" aria-hidden="true"><div>${[...mods, ...mods].map((m) => `<span>${m.icon} ${m.name[li()]}</span>`).join('')}</div></div>
         <section class="stats">${[[mods.length, 'statModules'], [subs, 'statSubs'], [3, 'statLang'], [22, 'statPacks']].map(([n, k]) => `<div class="reveal"><b data-to="${n}">0</b><span>${t(k)}</span></div>`).join('')}</section>
         ${live.offers.length ? `<section><h2 class="reveal">${t('offTitle')}</h2><div class="offers">${offerCards()}</div></section>` : ''}
         <section><h2 class="reveal">${t('allTitle')}</h2><p class="sub reveal">${t('allSub')}</p><div class="mgrid">${moduleCards()}</div></section>
+        <section><h2 class="reveal">${t('screens')}</h2><p class="sub reveal">${t('demoNote')}</p><div class="rail"><div>${[...mods, ...mods].map((m) => `<a href="features.html#${m.id}"><img src="${clip(m.id, 'jpg')}" alt="${m.name[li()]}" loading="lazy"></a>`).join('')}</div></div></section>
         <section><h2 class="reveal">${t('howTitle')}</h2><div class="steps">${[1, 2, 3].map((n) => `<div class="step reveal" style="--d:${n * .12}s"><i>${n}</i><h3>${t('how' + n)}</h3><p>${t(`how${n}p`)}</p></div>`).join('')}</div></section>
         <section class="band reveal"><h2>${t('offTitle')}</h2><p>${t('offSub')}</p><a class="btn big" href="offers.html">${t('quote')}</a></section>`;
-      player($('#heroPlayer'), tour, { compact: true });
+      const film = $('#promo');
+      $('.sound').onclick = (e) => { film.muted = false; film.loop = false; film.controls = true; film.currentTime = 0; film.play(); e.currentTarget.remove(); };
     },
 
     features(main) {
       main.innerHTML = `<section class="head"><h1>${t('featTitle')}</h1><p class="sub">${t('featSub')}</p></section>
         <section class="lab"><aside><input type="search" id="find" placeholder="${t('search')}" aria-label="${t('search')}"><div id="list"></div></aside>
         <div class="viewer"><div id="lesson"></div><div id="detail"></div></div></section>`;
-      let stop = null;
+      let stop = null, mode = 'real';
       const current = () => mods.find((m) => m.id === location.hash.slice(1)) || mods[0];
       const list = (term = '') => {
         const f = term.trim().toLowerCase();
@@ -106,12 +109,21 @@
         $('#list').innerHTML = hit.map((m) => `<a href="#${m.id}" class="${m.id === current().id ? 'on' : ''}" style="--accent:${m.color}"><span>${m.icon}</span>${m.name[li()]}${m.isNew ? `<em class="new">${t('newBadge')}</em>` : ''}</a>`).join('') || `<p class="sub">${t('noResult')}</p>`;
       };
       const open = () => {
-        const m = current(); stop?.();
-        stop = window.NovaPlayer.mount($('#lesson'), m, { lang, li: li(), t, videoUrl: videoFor(m.id) });
+        const m = current(); stop?.(); stop = null;
+        const box = $('#lesson');
+        box.innerHTML = `<div class="modes">${['real', 'anim'].map((k) => `<button data-mode="${k}" aria-pressed="${mode === k}">${k === 'real' ? '🎬' : '✨'} ${t(k + 'Tab')}</button>`).join('')}</div><div id="stagebox"></div>`;
+        const host = $('#stagebox');
+        if (mode === 'anim' || videoFor(m.id)) stop = window.NovaPlayer.mount(host, m, { lang, li: li(), t, videoUrl: mode === 'real' ? videoFor(m.id) : '' });
+        else {
+          host.innerHTML = `<div class="film"><video src="${clip(m.id)}" poster="${clip(m.id, 'jpg')}" controls playsinline preload="metadata" aria-label="${m.name[li()]}"></video></div><p class="note">${t('demoNote')}</p>`;
+          if (navigator.userActivation?.hasBeenActive) $('video', host).play().catch(() => {});
+        }
+        box.onclick = (e) => { const b = e.target.closest('[data-mode]'); if (b) { mode = b.dataset.mode; open(); } };
         $('#detail').innerHTML = `<h2>${m.icon} ${m.name[li()]}</h2><p class="sub">${m.tag[li()]}</p><div class="sublist">${m.subs.map((s, n) => `<button class="subcard" data-go="${n}" style="--accent:${m.color};--d:${n * .05}s"><i>${n + 1}</i><b>${s[1][li()]}</b><p>${s[2][li()]}</p></button>`).join('')}</div>`;
         list($('#find').value);
       };
-      $('#detail').onclick = (e) => { const b = e.target.closest('[data-go]'); if (!b) return; const c = $(`#lesson [data-n="${b.dataset.go}"]`); c?.click(); $('#lesson').scrollIntoView({ behavior: 'smooth' }); };
+      $('#detail').onclick = (e) => { const b = e.target.closest('[data-go]'); if (!b) return; if (mode !== 'anim') { mode = 'anim'; open(); }
+        const c = $(`#lesson [data-n="${b.dataset.go}"]`); c?.click(); $('#lesson').scrollIntoView({ behavior: 'smooth' }); };
       $('#find').oninput = (e) => list(e.target.value);
       const onHash = () => { open(); $('#lesson').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
       addEventListener('hashchange', onHash);
@@ -206,6 +218,6 @@
     render();
   }
 
-  document.documentElement.dataset.theme = store('nova_site_theme') || 'dark';
+
   render(); background(); loadLive();
 })();
