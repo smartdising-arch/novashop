@@ -167,7 +167,7 @@
 
     download(main) {
       const dl = [['windows', '🪟', 'Windows'], ['android', '🤖', 'Android'], ['ios', '🍎', 'iOS'], ['web', '🌐', 'Web']];
-      const addons = ['smartstock', 'ecommerce', 'hr', 'money', 'reports', 'loyalty', 'branches', 'sales', 'automation'].map((id) => mods.find((m) => m.id === id));
+      const addons = ['smartstock', 'ecommerce', 'hr', 'money', 'reports', 'offers', 'branches', 'sales', 'automation'].map((id) => mods.find((m) => m.id === id));
       const plans = live.plans.filter((p) => !String(p.code).startsWith('addon-'));
       const addonPlans = live.plans.filter((p) => String(p.code).startsWith('addon-'));
       main.innerHTML = `<section class="head"><h1>${t('dlTitle')}</h1><p class="sub">${t('dlSub')}</p></section>
