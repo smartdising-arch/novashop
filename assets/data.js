@@ -9,13 +9,14 @@ window.NOVA_MODULES = [
  {id:'inventory',icon:'📦',color:'#714B67',name:['المنتجات والمخازن','Products & Warehouses','Produits et entrepôts'],tag:['اعرف ما لديك وأين','Know what you have and where','Sachez quoi, et où'],subs:[
   ['table',['بطاقة المنتج','Product card','Fiche produit'],['سجّل الاسم والسعر والتكلفة والباركود مرة واحدة.','Record name, price, cost and barcode once.','Nom, prix, coût et code-barres saisis une fois.']],
   ['alert',['الدفعات والصلاحية','Batches & expiry','Lots et péremption'],['تنبيه قبل انتهاء الصلاحية حتى لا تخسر البضاعة.','Get warned before goods expire.','Alerte avant la péremption.']],
-  ['flow',['التحويل والتزويد','Transfers & replenishment','Transferts et réassort'],['انقل البضاعة بين المخازن مع تتبع كل حركة.','Move goods between warehouses with a full trail.','Déplacez le stock avec traçabilité.']],
+  ['map',['مخطط المستودع ثلاثي الأبعاد','3D warehouse layout','Plan d’entrepôt 3D'],['ارسم الرفوف وابحث عن أي سلعة فيضيء رفها ويتلون حسب امتلائه.','Draw racks, search any item and its rack lights up, coloured by how full it is.','Dessinez les rayonnages : la recherche allume le bon rayon, coloré selon son remplissage.']],
   ['table',['الجرد','Stock audit','Inventaire'],['امسح الأصناف وقارن الموجود بالمسجل فيظهر الفرق.','Scan items and compare counted against recorded.','Scannez et comparez le réel au théorique.']]]},
  {id:'smartstock',icon:'🧠',color:'#0ea5e9',name:['المخزون الذكي','Smart Stock','Stock intelligent'],tag:['تنبؤ الطلب وأوامر الشراء','Demand forecasting and purchase orders','Prévision et commandes'],subs:[
   ['chart',['تنبؤ الطلب','Demand forecast','Prévision de la demande'],['يقدّر البرنامج ما ستحتاجه من سجل مبيعاتك.','Estimates what you will need from your sales history.','Estime vos besoins à partir des ventes.']],
   ['doc',['أوامر الشراء','Purchase orders','Bons de commande'],['حوّل الاقتراح إلى أمر شراء جاهز للمورد.','Turn a suggestion into a ready purchase order.','Transformez une suggestion en bon de commande.']],
   ['table',['الأرقام التسلسلية','Serial numbers','Numéros de série'],['تتبّع كل قطعة برقمها من الشراء إلى البيع.','Track each unit from purchase to sale.','Suivez chaque unité de l’achat à la vente.']],
-  ['cards',['حزم المنتجات','Product bundles','Lots de produits'],['اجمع أصنافاً في حزمة تباع بسعر واحد.','Group items into a bundle sold at one price.','Regroupez des articles à prix unique.']]]},
+  ['cards',['حزم المنتجات','Product bundles','Lots de produits'],['اجمع أصنافاً في حزمة تباع بسعر واحد.','Group items into a bundle sold at one price.','Regroupez des articles à prix unique.']],
+  ['chart',['تحليل باريتو والكمية الاقتصادية','ABC analysis & EOQ','Analyse ABC et QEC'],['اعرف السلع الأهم قيمة وكم تطلب في كل مرة بأقل تكلفة.','See which items matter most and how much to order at the lowest cost.','Repérez les articles clés et la quantité de commande la moins coûteuse.']]]},
  {id:'sales',icon:'🧾',color:'#8b5cf6',name:['المبيعات والزبائن','Sales & Customers','Ventes et clients'],tag:['فواتير وزبائن وجهات اتصال','Invoices, customers and contacts','Factures, clients et contacts'],subs:[
   ['doc',['الفواتير','Invoices','Factures'],['كل فواتيرك في مكان واحد مع البحث والطباعة.','All invoices in one place, searchable and printable.','Toutes vos factures, consultables et imprimables.']],
   ['table',['الزبائن','Customers','Clients'],['سجل كل زبون ومشترياته وما عليه.','Each customer’s purchases and balance.','Achats et solde de chaque client.']],
@@ -29,7 +30,7 @@ window.NOVA_MODULES = [
   ['doc',['عروض الأسعار','Quotations','Devis'],['أنشئ عرض سعر احترافياً وأرسله.','Create a professional quote and send it.','Créez et envoyez un devis soigné.']],
   ['calendar',['المهام والتقويم','Tasks & calendar','Tâches et agenda'],['مواعيد ومكالمات ومهام لكل موظف.','Meetings, calls and tasks per person.','Rendez-vous, appels et tâches.']],
   ['chat',['مركز الاتصالات','Communication hub','Centre de communication'],['رسائل العملاء مع قوالب جاهزة باسم العميل.','Customer messages with named templates.','Messages clients avec modèles personnalisés.']],
-  ['kanban',['خدمة العملاء','Support tickets','Service client'],['تذاكر دعم تُتابَع حتى الحل.','Support tickets tracked until resolved.','Tickets suivis jusqu’à résolution.']],
+  ['kanban',['خدمة العملاء','Support tickets','Service client'],['تذاكر دعم بمهلة استجابة، مع نسبة الالتزام ورضا العملاء.','Tickets with response deadlines, SLA compliance and customer satisfaction.','Tickets avec délais SLA, taux de respect et satisfaction client.']],
   ['chart',['التسويق والحملات','Marketing campaigns','Campagnes'],['نظّم حملاتك وقِس نتيجتها.','Run campaigns and measure results.','Lancez et mesurez vos campagnes.']],
   ['flow',['محرك الأتمتة','CRM automation','Automatisation CRM'],['عند حدث معين تُنشأ المهمة أو الرسالة تلقائياً.','A trigger creates the task or message for you.','Un déclencheur crée la tâche ou le message.']],
   ['chat',['مساعد المبيعات الذكي','Sales assistant','Assistant commercial'],['اقتراحات للخطوة التالية مع كل عميل.','Suggests the next step for each customer.','Propose la prochaine action.']],
@@ -45,18 +46,18 @@ window.NOVA_MODULES = [
   ['doc',['فواتير الشراء','Purchase invoices','Factures d’achat'],['أدخل المشتريات فيزيد المخزون تلقائياً.','Enter purchases; stock increases automatically.','Saisissez l’achat, le stock augmente.']],
   ['table',['الموردون','Suppliers','Fournisseurs'],['حساب كل مورد ومستحقاته.','Every supplier’s account and balance.','Compte et solde de chaque fournisseur.']],
   ['chart',['أداء الموردين','Supplier insights','Analyse fournisseurs'],['اعرف من يتأخر في التسليم.','See who delivers late.','Repérez les retards de livraison.']]]},
- {id:'money',icon:'💰',color:'#14b8a6',name:['الصندوق والمالية','Cash & Finance','Caisse et finance'],tag:['كل قرش في مكانه','Every cent accounted for','Chaque centime suivi'],subs:[
+ {id:'money',icon:'💰',color:'#14b8a6',isNew:true,name:['الصندوق والمالية','Cash & Finance','Caisse et finance'],tag:['كل قرش في مكانه','Every cent accounted for','Chaque centime suivi'],subs:[
   ['cash',['الصندوق والإقفال اليومي','Cash register & daily close','Caisse et clôture'],['عُدّ الصندوق آخر اليوم وقارن بالمتوقع.','Count the drawer and compare with expected.','Comptez la caisse et comparez.']],
   ['table',['الديون','Debts','Créances'],['من عليه ومن له، مع تمييز المتأخر.','Who owes what, with overdue highlighted.','Qui doit quoi, retards signalés.']],
   ['doc',['المصاريف','Expenses','Dépenses'],['سجّل المصاريف وصنّفها.','Record and categorise expenses.','Enregistrez et classez les dépenses.']],
-  ['chart',['المالية والميزانية','Finance & budgeting','Finance et budget'],['أرباح ومصاريف وميزانية في لوحة واحدة.','Profit, cost and budget on one board.','Résultat, charges et budget réunis.']]]},
+  ['chart',['المالية والميزانية','Finance & budgeting','Finance et budget'],['أرباح ومصاريف وميزانية في لوحة واحدة.','Profit, cost and budget on one board.','Résultat, charges et budget réunis.']],
+  ['table',['المحاسبة العامة بالقيد المزدوج','Double-entry general ledger','Comptabilité en partie double'],['قيود تلقائية، ميزان مراجعة، قائمة دخل وميزانية عمومية.','Automatic journal entries, trial balance, income statement and balance sheet.','Écritures automatiques, balance, compte de résultat et bilan.']]]},
  {id:'reports',icon:'📊',color:'#6366f1',name:['التقارير والتحليلات الذكية','Reports & Insights','Rapports et analyses'],tag:['قرارات مبنية على أرقام','Decisions backed by numbers','Décidez avec les chiffres'],subs:[
   ['chart',['مركز التقارير','Report centre','Centre de rapports'],['مبيعات وأرباح ومخزون بأي فترة.','Sales, profit and stock for any period.','Ventes, marge et stock par période.']],
   ['table',['تحليل ABC والزبائن','ABC & customer analysis','Analyse ABC et clients'],['ما يحقق دخلك، وما يجمّد مالك، ومن قد تخسره.','What earns, what sits frozen, who may leave.','Ce qui rapporte, ce qui dort, qui risque de partir.']],
   ['chart',['مقارنة الفروع والأرشيف','Branch comparison & archive','Comparaison et archives'],['قارن أداء الفروع وارجع إلى أي شهر.','Compare branches and revisit any month.','Comparez les sites et revoyez chaque mois.']]]},
  {id:'branches',icon:'🏬',color:'#f97316',name:['الفروع المتعددة','Multi-branch','Multi-sites'],tag:['كل فروعك من شاشة واحدة','All branches from one screen','Tous vos sites sur un écran'],subs:[
   ['map',['إدارة الفروع','Branch management','Gestion des sites'],['أضف فرعاً أو نقطة بيع جديدة بمخزونها.','Add a branch or till with its own stock.','Ajoutez un site avec son stock.']],
-  ['flow',['التحويل بين الفروع','Inter-branch transfer','Transfert inter-sites'],['إرسال واستلام موثقان بين الفروع.','Documented send and receive between sites.','Envoi et réception tracés.']],
   ['table',['المستخدمون والصلاحيات','Users & roles','Utilisateurs et rôles'],['لكل موظف صلاحياته وفرعه.','Each person gets a role and a branch.','Chacun son rôle et son site.']]]},
  {id:'hr',icon:'👥',color:'#a855f7',name:['الموارد البشرية','Human Resources','Ressources humaines'],tag:['من التوظيف إلى نهاية الخدمة','From hiring to leaving','Du recrutement au départ'],subs:[
   ['cards',['الموظفون والمهام','Employees & tasks','Employés et tâches'],['ملف كل موظف ومهامه.','Each employee’s file and tasks.','Dossier et tâches de chacun.']],
