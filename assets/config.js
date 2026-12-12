@@ -3,7 +3,8 @@
    The server must list this site's origin in its CORS_ORIGINS variable. */
 window.NOVA_SITE = {
   apiBase: 'https://nova-shop-qgl8.onrender.com',              // e.g. 'https://nova-shop.onrender.com'
-  contactEmail: '',         // public sales address
+  contactEmail: 'smartdising@gmail.com', // public sales address
+  contactPhone: '0542493883',             // shown as a call button
   contactWhatsapp: '',      // international format, digits only
   downloads: {              // HTTPS links; empty = "coming soon"
     windows: '',

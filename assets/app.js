@@ -41,6 +41,12 @@
     screens: ['شاشات حقيقية من البرنامج', 'Real screens from the program', 'De vrais écrans du logiciel'], demoNote: ['البيانات الظاهرة بيانات تجريبية.', 'The data shown is sample data.', 'Les données affichées sont fictives.'], menu: ['القائمة', 'Menu', 'Menu'],
     foot: ['برنامج واحد لإدارة تجارتك.', 'One program to run your business.', 'Un logiciel pour gérer votre activité.'],
     interval_month: ['شهرياً', 'per month', 'par mois'],
+    vidTitle: ['شاهد NOVA SHOP في 90 ثانية', 'See NOVA SHOP in 90 seconds', 'Découvrez NOVA SHOP en 90 secondes'],
+    vidSub: ['كل الوحدات والميزات في فيلم واحد. اختر الصيغة واللغة، أو اقفز مباشرة إلى الوحدة التي تهمك.', 'Every module and feature in one film. Pick the format and language, or jump straight to the module you care about.', 'Tous les modules dans un seul film. Choisissez le format et la langue, ou allez directement au module qui vous intéresse.'],
+    vidFull: ['🖥️ الفيلم الكامل', '🖥️ Full film', '🖥️ Film complet'], vidReel: ['📱 ريلز', '📱 Reels', '📱 Reels'],
+    vidDl: ['⬇ تحميل الفيديو', '⬇ Download video', '⬇ Télécharger'], vidShare: ['↗ مشاركة', '↗ Share', '↗ Partager'], vidPlay: ['تشغيل الفيديو', 'Play video', 'Lire la vidéo'],
+    callUs: ['اتصل بنا', 'Call us', 'Appelez-nous'], mailUs: ['راسلنا', 'Email us', 'Écrivez-nous'], toTop: ['إلى الأعلى', 'Back to top', 'Haut de page'],
+    typeWords: ['نقطة بيع سريعة|مخزون ذكي|فواتير وزبائن|CRM متكامل|تجارة إلكترونية|موارد بشرية ورواتب|عروض وتخفيضات|تقارير فورية', 'Fast point of sale|Smart inventory|Invoices & customers|Full CRM|E-commerce|HR & payroll|Offers & discounts|Live reports', 'Caisse rapide|Stock intelligent|Factures et clients|CRM complet|E-commerce|RH et paie|Offres et remises|Rapports en direct'],
   };
   const t = (k) => (S[k] || [k, k, k])[li()];
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -55,6 +61,7 @@
   const videoFor = (id) => https(live.videos?.[id]?.[lang] || live.videos?.[id]?.default || '');
   // Recorded inside the app, narrated in the visitor's language.
   const clip = (id, ext = 'mp4') => `videos/${id}_${lang}.${ext}`;
+  const vl = () => (lang === 'ar' ? 'ar' : 'en'); // the promo film exists in Arabic and English
   const player = (host, mod, opts = {}) => cleanups.push(window.NovaPlayer.mount(host, mod, { lang, li: li(), t, videoUrl: videoFor(mod.id), ...opts }));
   const money = (minor, cur) => { if (!Number(minor)) return t('free'); try { const f = new Intl.NumberFormat(lang === 'ar' ? 'ar-u-nu-latn' : lang, { style: 'currency', currency: cur }); return f.format(minor / 10 ** f.resolvedOptions().maximumFractionDigits); } catch { return `${minor / 100} ${cur}`; } };
   const pick = (o) => (typeof o === 'string' ? o : o?.[lang] || o?.en || o?.ar || o?.fr || '');
@@ -83,11 +90,16 @@
   const pages = {
     home(main) {
       const subs = mods.reduce((n, m) => n + m.subs.length, 0);
-      main.innerHTML = `<section class="hero"><div class="herotext"><span class="kicker">${t('heroKicker')}</span><h1>${t('heroA')}<span class="grad">${t('heroB')}</span></h1><p>${t('heroP')}</p>
+      main.innerHTML = `<section class="hero"><div class="herotext"><span class="kicker">${t('heroKicker')}</span><h1>${t('heroA')}<span class="grad">${t('heroB')}</span></h1><p class="typeline">✓ <span id="typer" class="typer"></span></p><p>${t('heroP')}</p>
         <div class="actions"><a class="btn big" href="download.html">⬇ ${t('cta')}</a><a class="btn big ghost" href="features.html">▶ ${t('lessons')}</a></div><small>${t('platforms')}</small></div>
-        <div class="heroart"><div class="film"><video id="promo" src="${clip('promo')}" poster="${clip('promo', 'jpg')}" autoplay muted loop playsinline preload="metadata"></video><button class="btn sound">🔊 ${t('withSound')}</button></div></div></section>
+        <div class="heroart"><div class="film"><video id="promo" src="videos/novashop_${vl()}.mp4" poster="videos/novashop_${vl()}.jpg" autoplay muted loop playsinline preload="metadata"></video><button class="btn sound">🔊 ${t('withSound')}</button></div></div></section>
         <div class="marquee" aria-hidden="true"><div>${[...mods, ...mods].map((m) => `<span>${m.icon} ${m.name[li()]}</span>`).join('')}</div></div>
         <section class="stats">${[[mods.length, 'statModules'], [subs, 'statSubs'], [3, 'statLang'], [22, 'statPacks']].map(([n, k]) => `<div class="reveal"><b data-to="${n}">0</b><span>${t(k)}</span></div>`).join('')}</section>
+        <section id="showcase" data-fmt="full"><h2 class="reveal">${t('vidTitle')}</h2><p class="sub reveal">${t('vidSub')}</p>
+          <div class="vtabs"><div class="seg"><button data-fmt="full" aria-pressed="true">${t('vidFull')}</button><button data-fmt="reel" aria-pressed="false">${t('vidReel')}</button></div>
+          <div class="seg"><button data-vl="ar" aria-pressed="false">العربية</button><button data-vl="en" aria-pressed="false">English</button></div></div>
+          <div class="vwrap"><div class="screen2"><video controls playsinline preload="metadata"></video><button class="bigplay" aria-label="${t('vidPlay')}">▶</button></div>
+          <div class="vside"><div class="chapters2"></div><div class="vacts"><a class="btn ghost dlvid" download>${t('vidDl')}</a><button class="btn ghost sharevid">${t('vidShare')}</button></div></div></div></section>
         ${live.offers.length ? `<section><h2 class="reveal">${t('offTitle')}</h2><div class="offers">${offerCards()}</div></section>` : ''}
         <section><h2 class="reveal">${t('allTitle')}</h2><p class="sub reveal">${t('allSub')}</p><div class="mgrid">${moduleCards()}</div></section>
         <section><h2 class="reveal">${t('screens')}</h2><p class="sub reveal">${t('demoNote')}</p><div class="rail"><div>${[...mods, ...mods].map((m) => `<a href="features.html#${m.id}"><img src="${clip(m.id, 'jpg')}" alt="${m.name[li()]}" loading="lazy"></a>`).join('')}</div></div></section>
@@ -206,6 +218,7 @@
     document.title = `NOVA SHOP — ${t(page)}`;
     pages[page]($('#main'));
     effects();
+    window.NovaFX?.init({ lang, li: li(), t, words: t('typeWords').split('|') });
   }
 
   async function loadLive() {
