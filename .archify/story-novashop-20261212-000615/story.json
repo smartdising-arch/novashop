@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "title": "NOVA SHOP — برنامج إدارة المتجر المتكامل",
+  "preset": "classic",
+  "views": [
+    { "id": "arch", "type": "architecture", "input": "arch.json" },
+    { "id": "flow", "type": "workflow", "input": "flow.json" }
+  ],
+  "steps": [
+    { "view": "arch", "title": "NOVA SHOP: برنامج واحد لكل متجرك", "body": "بيع ومخزون ومشتريات ومال وموظفون وفروع في تطبيق واحد على ويندوز وأندرويد وiOS والويب.", "focus": ["owner", "app"] },
+    { "view": "arch", "title": "خدمات تغطي كل نشاطك", "body": "من نقطة البيع وإدارة المخزون إلى المشتريات والمال والموارد البشرية والفروع المتعددة.", "focus": ["sell", "stock", "buy", "team"] },
+    { "view": "arch", "title": "الأتمتة والذكاء الاصطناعي", "body": "قواعد تعمل تلقائياً ومركز ذكاء اصطناعي تسأله عن متجرك فيقترح عليك.", "focus": ["auto"] },
+    { "view": "arch", "title": "لا يتوقف عملك أبداً", "body": "تُحفظ البيانات محلياً فيستمر البيع دون إنترنت، ثم تُزامَن تلقائياً وتُنسخ احتياطياً إلى Google Drive.", "focus": ["local", "cloud", "gdrive"], "trace": { "edges": ["app-local", "local-cloud", "local-gdrive"], "action": "trace" } },
+    { "view": "arch", "title": "من الموقع إلى متجرك", "body": "العروض والأسعار والفيديوهات والإصدارات تأتيك من NOVA Control، فتحمّل البرنامج وتشترك بسهولة.", "focus": ["control", "site", "owner"], "trace": { "edges": ["control-site", "site-owner"], "action": "trace" } },
+    { "view": "flow", "title": "يوم بيع كامل في ثوانٍ", "body": "امسح الباركود، ادفع، اطبع الفاتورة؛ يتحدّث المخزون والصندوق تلقائياً.", "trace": { "edges": ["e1", "e2", "e3", "e4"], "action": "trace" } },
+    { "view": "flow", "title": "ثم يقترح عليك ماذا تشتري", "body": "يقدّر المخزون الذكي احتياجك من سجل مبيعاتك ويحوّل الاقتراح إلى أمر شراء جاهز للمورد.", "trace": { "edges": ["e5", "e6"], "action": "trace" } }
+  ]
+}
