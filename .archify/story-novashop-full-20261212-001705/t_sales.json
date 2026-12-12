@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "المبيعات والزبائن",
+  "locale": "ar",
+  "output": "t_sales.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "المبيعات والزبائن",
+   "sublabel": "فواتير وزبائن وجهات اتصال"
+  },
+  {
+   "id": "s0",
+   "label": "الفواتير",
+   "sublabel": "كل فواتيرك في مكان واحد مع البحث والطباعة.",
+   "parent": "root"
+  },
+  {
+   "id": "s1",
+   "label": "الزبائن",
+   "sublabel": "سجل كل زبون ومشترياته وما عليه.",
+   "parent": "root"
+  },
+  {
+   "id": "s2",
+   "label": "دليل جهات الاتصال",
+   "sublabel": "زبائن وموردون وشركاء في دليل موحد.",
+   "parent": "root"
+  },
+  {
+   "id": "s3",
+   "label": "طلبات المسوقين",
+   "sublabel": "المسوق يرسل الطلب من الميدان وأنت تعتمده.",
+   "parent": "root"
+  }
+ ]
+}

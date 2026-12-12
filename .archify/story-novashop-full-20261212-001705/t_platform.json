@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "العمل دون إنترنت والمزامنة",
+  "locale": "ar",
+  "output": "t_platform.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "العمل دون إنترنت والمزامنة",
+   "sublabel": "لا يتوقف عملك"
+  },
+  {
+   "id": "s0",
+   "label": "العمل دون إنترنت",
+   "sublabel": "تابع البيع حتى عند انقطاع الشبكة.",
+   "parent": "root"
+  },
+  {
+   "id": "s1",
+   "label": "المزامنة السحابية",
+   "sublabel": "تنتقل البيانات إلى السحابة عند عودة الاتصال.",
+   "parent": "root"
+  },
+  {
+   "id": "s2",
+   "label": "النسخ الاحتياطي",
+   "sublabel": "نسخ محلي وإلى Google Drive.",
+   "parent": "root"
+  },
+  {
+   "id": "s3",
+   "label": "طبيعة نشاطك",
+   "sublabel": "اختر مجال عملك فيتكيف البرنامج معه.",
+   "parent": "root"
+  }
+ ]
+}

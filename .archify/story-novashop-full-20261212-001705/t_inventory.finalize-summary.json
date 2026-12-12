@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "tree",
+  "quality": "showcase",
+  "specification": {
+    "path": "/home/user/novashop/.archify/story-novashop-full-20261212-001705/t_inventory.json",
+    "sha256": "b3e379f3946271ca49103929ba9e7a37417aace276a119b7c45d5a7639aed765",
+    "bytes": 1118
+  },
+  "artifact": {
+    "path": "/home/user/novashop/.archify/story-novashop-full-20261212-001705/t_inventory.html",
+    "sha256": "00d1df1407e677f4e2f2945fa3006e36a8281c00ebecebc4689f8fdefcfa99da",
+    "bytes": 940872
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/home/user/novashop/.archify/story-novashop-full-20261212-001705/t_inventory.finalize.json",
+    "summaryReceipt": "/home/user/novashop/.archify/story-novashop-full-20261212-001705/t_inventory.finalize-summary.json",
+    "browserCheckReceipt": "/home/user/novashop/.archify/story-novashop-full-20261212-001705/t_inventory.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2204,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

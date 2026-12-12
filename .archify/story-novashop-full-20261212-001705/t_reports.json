@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "التقارير والتحليلات الذكية",
+  "locale": "ar",
+  "output": "t_reports.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "التقارير والتحليلات الذكية",
+   "sublabel": "قرارات مبنية على أرقام"
+  },
+  {
+   "id": "s0",
+   "label": "مركز التقارير",
+   "sublabel": "مبيعات وأرباح ومخزون بأي فترة.",
+   "parent": "root"
+  },
+  {
+   "id": "s1",
+   "label": "تحليل ABC والزبائن",
+   "sublabel": "ما يحقق دخلك، وما يجمّد مالك، ومن قد تخسره.",
+   "parent": "root"
+  },
+  {
+   "id": "s2",
+   "label": "مقارنة الفروع والأرشيف",
+   "sublabel": "قارن أداء الفروع وارجع إلى أي شهر.",
+   "parent": "root"
+  }
+ ]
+}

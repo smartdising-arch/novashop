@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "الصندوق والمالية",
+  "locale": "ar",
+  "output": "t_money.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "الصندوق والمالية",
+   "sublabel": "كل قرش في مكانه"
+  },
+  {
+   "id": "s0",
+   "label": "الصندوق والإقفال اليومي",
+   "sublabel": "عُدّ الصندوق آخر اليوم وقارن بالمتوقع.",
+   "parent": "root"
+  },
+  {
+   "id": "s1",
+   "label": "الديون",
+   "sublabel": "من عليه ومن له، مع تمييز المتأخر.",
+   "parent": "root"
+  },
+  {
+   "id": "s2",
+   "label": "المصاريف",
+   "sublabel": "سجّل المصاريف وصنّفها.",
+   "parent": "root"
+  },
+  {
+   "id": "s3",
+   "label": "المالية والميزانية",
+   "sublabel": "أرباح ومصاريف وميزانية في لوحة واحدة.",
+   "parent": "root"
+  }
+ ]
+}

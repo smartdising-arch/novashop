@@ -1,0 +1,56 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "التجارة الإلكترونية والشحن",
+  "locale": "ar",
+  "output": "t_ecommerce.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "التجارة الإلكترونية والشحن",
+   "sublabel": "من الطلب إلى التحصيل"
+  },
+  {
+   "id": "s0",
+   "label": "الطلبات",
+   "sublabel": "استقبل الطلبات وأكّدها مع الزبون.",
+   "parent": "root"
+  },
+  {
+   "id": "s1",
+   "label": "الفريق والإشعارات",
+   "sublabel": "وزّع العمل وأبلغ الزبون بحالة طلبه.",
+   "parent": "root"
+  },
+  {
+   "id": "s2",
+   "label": "التحضير والتغليف",
+   "sublabel": "قائمة تحضير ثم فحص جودة قبل الإغلاق.",
+   "parent": "root"
+  },
+  {
+   "id": "s3",
+   "label": "بيان الشحن",
+   "sublabel": "ملف جاهز لشركة التوصيل حتى بدون ربط API.",
+   "parent": "root"
+  },
+  {
+   "id": "s4",
+   "label": "التتبع والمرتجعات",
+   "sublabel": "تتبّع الشحنة وعالج المرتجع.",
+   "parent": "root"
+  },
+  {
+   "id": "s5",
+   "label": "التحصيل والتقارير",
+   "sublabel": "تسويات الدفع عند الاستلام وأداء الناقلين.",
+   "parent": "root"
+  }
+ ]
+}

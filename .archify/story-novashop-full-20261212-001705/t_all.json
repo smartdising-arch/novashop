@@ -1,0 +1,104 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "NOVA SHOP — كل الخدمات",
+  "locale": "ar",
+  "output": "t_all.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "NOVA SHOP",
+   "sublabel": "14 خدمة في برنامج واحد"
+  },
+  {
+   "id": "pos",
+   "label": "نقطة البيع",
+   "sublabel": "بيع سريع بالباركود أو اللمس",
+   "parent": "root"
+  },
+  {
+   "id": "inventory",
+   "label": "المنتجات والمخازن",
+   "sublabel": "اعرف ما لديك وأين",
+   "parent": "root"
+  },
+  {
+   "id": "smartstock",
+   "label": "المخزون الذكي",
+   "sublabel": "تنبؤ الطلب وأوامر الشراء",
+   "parent": "root"
+  },
+  {
+   "id": "sales",
+   "label": "المبيعات والزبائن",
+   "sublabel": "فواتير وزبائن وجهات اتصال",
+   "parent": "root"
+  },
+  {
+   "id": "crm",
+   "label": "إدارة علاقات العملاء CRM",
+   "sublabel": "من العميل المحتمل إلى الصفقة",
+   "parent": "root"
+  },
+  {
+   "id": "ecommerce",
+   "label": "التجارة الإلكترونية والشحن",
+   "sublabel": "من الطلب إلى التحصيل",
+   "parent": "root"
+  },
+  {
+   "id": "purchases",
+   "label": "المشتريات والموردون",
+   "sublabel": "اشترِ بذكاء",
+   "parent": "root"
+  },
+  {
+   "id": "money",
+   "label": "الصندوق والمالية",
+   "sublabel": "كل قرش في مكانه",
+   "parent": "root"
+  },
+  {
+   "id": "reports",
+   "label": "التقارير والتحليلات الذكية",
+   "sublabel": "قرارات مبنية على أرقام",
+   "parent": "root"
+  },
+  {
+   "id": "branches",
+   "label": "الفروع المتعددة",
+   "sublabel": "كل فروعك من شاشة واحدة",
+   "parent": "root"
+  },
+  {
+   "id": "hr",
+   "label": "الموارد البشرية",
+   "sublabel": "من التوظيف إلى نهاية الخدمة",
+   "parent": "root"
+  },
+  {
+   "id": "loyalty",
+   "label": "الولاء والكوبونات وبطاقات الهدايا",
+   "sublabel": "اجعل الزبون يعود",
+   "parent": "root"
+  },
+  {
+   "id": "automation",
+   "label": "الأتمتة والذكاء الاصطناعي",
+   "sublabel": "دع البرنامج يعمل عنك",
+   "parent": "root"
+  },
+  {
+   "id": "platform",
+   "label": "العمل دون إنترنت والمزامنة",
+   "sublabel": "لا يتوقف عملك",
+   "parent": "root"
+  }
+ ]
+}

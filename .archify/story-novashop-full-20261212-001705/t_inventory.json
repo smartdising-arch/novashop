@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "المنتجات والمخازن",
+  "locale": "ar",
+  "output": "t_inventory.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "المنتجات والمخازن",
+   "sublabel": "اعرف ما لديك وأين"
+  },
+  {
+   "id": "s0",
+   "label": "بطاقة المنتج",
+   "sublabel": "سجّل الاسم والسعر والتكلفة والباركود مرة واحدة.",
+   "parent": "root"
+  },
+  {
+   "id": "s1",
+   "label": "الدفعات والصلاحية",
+   "sublabel": "تنبيه قبل انتهاء الصلاحية حتى لا تخسر البضاعة.",
+   "parent": "root"
+  },
+  {
+   "id": "s2",
+   "label": "التحويل والتزويد",
+   "sublabel": "انقل البضاعة بين المخازن مع تتبع كل حركة.",
+   "parent": "root"
+  },
+  {
+   "id": "s3",
+   "label": "الجرد",
+   "sublabel": "امسح الأصناف وقارن الموجود بالمسجل فيظهر الفرق.",
+   "parent": "root"
+  }
+ ]
+}

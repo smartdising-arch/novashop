@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "layout": { "mode": "auto" },
+  "meta": {
+    "title": "NOVA SHOP — نظرة شاملة على البرنامج",
+    "locale": "ar",
+    "output": "arch.html",
+    "quality_profile": "showcase"
+  },
+  "components": [
+    { "id": "owner", "type": "external", "label": "صاحب المتجر والكاشير", "sublabel": "ويندوز · أندرويد · iOS · ويب" },
+    { "id": "app", "type": "frontend", "label": "تطبيق NOVA SHOP", "sublabel": "واجهة واحدة لكل المتجر" },
+    { "id": "sell", "type": "backend", "label": "البيع والزبائن", "sublabel": "نقطة البيع · فواتير · CRM · ولاء" },
+    { "id": "stock", "type": "backend", "label": "المنتجات والمخزون", "sublabel": "مخازن · دفعات · جرد · مخزون ذكي" },
+    { "id": "buy", "type": "backend", "label": "المشتريات والمالية", "sublabel": "موردون · صندوق · تقارير" },
+    { "id": "team", "type": "backend", "label": "الفروع والموظفون", "sublabel": "فروع متعددة · صلاحيات · HR" },
+    { "id": "auto", "type": "backend", "label": "الأتمتة والذكاء الاصطناعي", "sublabel": "قواعد تلقائية · اقتراحات" },
+    { "id": "local", "type": "database", "label": "قاعدة بيانات محلية", "sublabel": "البيع مستمر دون إنترنت" },
+    { "id": "cloud", "type": "cloud", "label": "المزامنة السحابية", "sublabel": "عند عودة الاتصال" },
+    { "id": "gdrive", "type": "cloud", "label": "Google Drive", "sublabel": "نسخ احتياطي" },
+    { "id": "control", "type": "cloud", "label": "NOVA Control", "sublabel": "عروض · أسعار · فيديوهات · إصدارات" },
+    { "id": "site", "type": "frontend", "label": "موقع NOVA SHOP", "sublabel": "عربي · English · Français" }
+  ],
+  "boundaries": [
+    { "kind": "region", "label": "خدمات البرنامج", "wraps": ["sell", "stock", "buy", "team", "auto"] }
+  ],
+  "connections": [
+    { "id": "owner-app", "from": "owner", "to": "app", "label": "يستخدم", "variant": "emphasis" },
+    { "id": "app-sell", "from": "app", "to": "sell", "label": "بيع" },
+    { "id": "app-stock", "from": "app", "to": "stock", "label": "مخزون" },
+    { "id": "app-buy", "from": "app", "to": "buy", "label": "مال" },
+    { "id": "app-team", "from": "app", "to": "team", "label": "فروع" },
+    { "id": "app-auto", "from": "app", "to": "auto", "label": "أتمتة" },
+    { "id": "app-local", "from": "app", "to": "local", "label": "حفظ فوري" },
+    { "id": "local-cloud", "from": "local", "to": "cloud", "label": "مزامنة", "variant": "dashed" },
+    { "id": "local-gdrive", "from": "local", "to": "gdrive", "label": "نسخ احتياطي", "variant": "dashed" },
+    { "id": "control-site", "from": "control", "to": "site", "label": "عروض وأسعار" },
+    { "id": "site-owner", "from": "site", "to": "owner", "label": "تحميل واشتراك", "variant": "emphasis" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "كل المتجر في مكان واحد", "items": ["14 خدمة: بيع، مخزون، مشتريات، مال، موارد بشرية وغيرها", "تعمل على ويندوز وأندرويد وiOS والويب"] },
+    { "dot": "emerald", "title": "لا يتوقف عملك", "items": ["العمل دون إنترنت ثم مزامنة تلقائية", "نسخ احتياطي محلي وإلى Google Drive"] }
+  ]
+}

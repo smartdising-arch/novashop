@@ -1,0 +1,32 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "الولاء والكوبونات وبطاقات الهدايا",
+  "locale": "ar",
+  "output": "t_loyalty.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "الولاء والكوبونات وبطاقات الهدايا",
+   "sublabel": "اجعل الزبون يعود"
+  },
+  {
+   "id": "s0",
+   "label": "الكوبونات والولاء",
+   "sublabel": "خصومات ونقاط تكافئ زبائنك.",
+   "parent": "root"
+  },
+  {
+   "id": "s1",
+   "label": "بطاقات الهدايا",
+   "sublabel": "يُقيَّد ثمن البطاقة نقداً وتُحتسب المبيعة عند استعمالها.",
+   "parent": "root"
+  }
+ ]
+}

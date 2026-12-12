@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "نقطة البيع",
+  "locale": "ar",
+  "output": "t_pos.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "نقطة البيع",
+   "sublabel": "بيع سريع بالباركود أو اللمس"
+  },
+  {
+   "id": "s0",
+   "label": "شاشة البيع",
+   "sublabel": "اضغط على المنتج أو امسح الباركود فيدخل السلة فوراً.",
+   "parent": "root"
+  },
+  {
+   "id": "s1",
+   "label": "الدفع والباقي",
+   "sublabel": "أدخل المبلغ المستلم ويُحسب الباقي تلقائياً، نقداً أو مختلطاً أو آجلاً.",
+   "parent": "root"
+  },
+  {
+   "id": "s2",
+   "label": "طباعة الفاتورة",
+   "sublabel": "اطبع وصلاً حرارياً أو فاتورة A4 بنقرة واحدة.",
+   "parent": "root"
+  },
+  {
+   "id": "s3",
+   "label": "المرتجعات",
+   "sublabel": "أرجع صنفاً من الفاتورة فيعود إلى المخزون ويُضبط الصندوق.",
+   "parent": "root"
+  }
+ ]
+}

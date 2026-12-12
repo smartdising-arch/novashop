@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "المشتريات والموردون",
+  "locale": "ar",
+  "output": "t_purchases.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "المشتريات والموردون",
+   "sublabel": "اشترِ بذكاء"
+  },
+  {
+   "id": "s0",
+   "label": "فواتير الشراء",
+   "sublabel": "أدخل المشتريات فيزيد المخزون تلقائياً.",
+   "parent": "root"
+  },
+  {
+   "id": "s1",
+   "label": "الموردون",
+   "sublabel": "حساب كل مورد ومستحقاته.",
+   "parent": "root"
+  },
+  {
+   "id": "s2",
+   "label": "أداء الموردين",
+   "sublabel": "اعرف من يتأخر في التسليم.",
+   "parent": "root"
+  }
+ ]
+}

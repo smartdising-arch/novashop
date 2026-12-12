@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "1ba14db1-4810-4205-a74e-12781ea49c26",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "/home/user/novashop/.archify/story-novashop-full-20261212-001705/t_purchases.json",
+  "output": "/home/user/novashop/.archify/story-novashop-full-20261212-001705/t_purchases.html",
+  "specification": {
+    "sha256": "9f30c896e54b4e24a37c66f4a080db73a80360b7c19208b5190abb23151d708e",
+    "bytes": 832
+  },
+  "artifact": {
+    "sha256": "29ec39630a50159dcbf7ce4f48de130d723ef9c242c27ac436b73a429549dad6",
+    "bytes": 938527
+  }
+}

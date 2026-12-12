@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "الفروع المتعددة",
+  "locale": "ar",
+  "output": "t_branches.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "الفروع المتعددة",
+   "sublabel": "كل فروعك من شاشة واحدة"
+  },
+  {
+   "id": "s0",
+   "label": "إدارة الفروع",
+   "sublabel": "أضف فرعاً أو نقطة بيع جديدة بمخزونها.",
+   "parent": "root"
+  },
+  {
+   "id": "s1",
+   "label": "التحويل بين الفروع",
+   "sublabel": "إرسال واستلام موثقان بين الفروع.",
+   "parent": "root"
+  },
+  {
+   "id": "s2",
+   "label": "المستخدمون والصلاحيات",
+   "sublabel": "لكل موظف صلاحياته وفرعه.",
+   "parent": "root"
+  }
+ ]
+}

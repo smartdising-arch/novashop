@@ -1,0 +1,56 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "الموارد البشرية",
+  "locale": "ar",
+  "output": "t_hr.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "الموارد البشرية",
+   "sublabel": "من التوظيف إلى نهاية الخدمة"
+  },
+  {
+   "id": "s0",
+   "label": "الموظفون والمهام",
+   "sublabel": "ملف كل موظف ومهامه.",
+   "parent": "root"
+  },
+  {
+   "id": "s1",
+   "label": "الإجازات",
+   "sublabel": "طلب وموافقة ورصيد يتراكم تلقائياً.",
+   "parent": "root"
+  },
+  {
+   "id": "s2",
+   "label": "الحضور",
+   "sublabel": "دخول وخروج وحساب التأخر وساعات العمل.",
+   "parent": "root"
+  },
+  {
+   "id": "s3",
+   "label": "التوظيف",
+   "sublabel": "الوظائف ومسار المرشحين.",
+   "parent": "root"
+  },
+  {
+   "id": "s4",
+   "label": "الأداء والتدريب",
+   "sublabel": "تقييم موزون ومتابعة الدورات وتكلفتها.",
+   "parent": "root"
+  },
+  {
+   "id": "s5",
+   "label": "الانضباط وقوائم الإجراءات",
+   "sublabel": "مكافآت وإنذارات وخطوات الاستقبال والمغادرة.",
+   "parent": "root"
+  }
+ ]
+}

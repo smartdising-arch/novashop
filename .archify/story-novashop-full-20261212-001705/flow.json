@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": { "title": "من البيع إلى إعادة الطلب", "locale": "ar", "output": "flow.html", "quality_profile": "showcase" },
+  "lanes": [
+    { "id": "shop", "label": "المتجر" },
+    { "id": "sys", "label": "NOVA SHOP" },
+    { "id": "smart", "label": "المخزون الذكي" }
+  ],
+  "mainPath": ["scan", "cart", "pay", "receipt", "stockdown", "forecast", "po"],
+  "nodes": [
+    { "id": "scan", "lane": "shop", "col": 0, "type": "external", "label": "مسح الباركود", "sublabel": "أو لمس المنتج" },
+    { "id": "cart", "lane": "sys", "col": 1, "type": "frontend", "label": "السلة", "sublabel": "تدخل فوراً" },
+    { "id": "pay", "lane": "shop", "col": 2, "type": "external", "label": "الدفع", "sublabel": "نقد · مختلط · آجل" },
+    { "id": "receipt", "lane": "sys", "col": 3, "type": "backend", "label": "الفاتورة", "sublabel": "حراري أو A4" },
+    { "id": "stockdown", "lane": "sys", "col": 4, "type": "database", "label": "تحديث المخزون", "sublabel": "والصندوق" },
+    { "id": "forecast", "lane": "smart", "col": 4, "type": "backend", "label": "تنبؤ الطلب", "sublabel": "من سجل المبيعات" },
+    { "id": "po", "lane": "smart", "col": 5, "type": "backend", "label": "أمر شراء", "sublabel": "جاهز للمورد" }
+  ],
+  "edges": [
+    { "id": "e1", "from": "scan", "to": "cart", "variant": "default" },
+    { "id": "e2", "from": "cart", "to": "pay", "variant": "default" },
+    { "id": "e3", "from": "pay", "to": "receipt", "label": "بنقرة", "variant": "emphasis" },
+    { "id": "e4", "from": "receipt", "to": "stockdown", "variant": "default" },
+    { "id": "e5", "from": "stockdown", "to": "forecast", "variant": "default" },
+    { "id": "e6", "from": "forecast", "to": "po", "label": "اقتراح", "variant": "emphasis" }
+  ]
+}

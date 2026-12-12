@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "command": "story",
+  "action": "video",
+  "id": "walkthrough",
+  "title": "NOVA SHOP — التعريف الكامل (الجزء 2 من 2)",
+  "format": "mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "start": 0,
+  "seconds": 111,
+  "theme": "light",
+  "preset": "classic",
+  "output": "/home/user/novashop/.archify/story-novashop-full-20261212-001705/p2.mp4",
+  "bytes": 14066078,
+  "sha256": "086ff75c899c8165264be0744cd66719f1b3c284349e24ad2a060783a4ec93a5"
+}

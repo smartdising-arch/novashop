@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "الأتمتة والذكاء الاصطناعي",
+  "locale": "ar",
+  "output": "t_automation.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "الأتمتة والذكاء الاصطناعي",
+   "sublabel": "دع البرنامج يعمل عنك"
+  },
+  {
+   "id": "s0",
+   "label": "قواعد الأتمتة",
+   "sublabel": "قواعد تعمل تلقائياً ما دام البرنامج مفتوحاً.",
+   "parent": "root"
+  },
+  {
+   "id": "s1",
+   "label": "سجل التنفيذ",
+   "sublabel": "راجع ما نُفّذ ومتى.",
+   "parent": "root"
+  },
+  {
+   "id": "s2",
+   "label": "مركز الذكاء الاصطناعي",
+   "sublabel": "اسأل عن متجرك واحصل على اقتراحات.",
+   "parent": "root"
+  }
+ ]
+}

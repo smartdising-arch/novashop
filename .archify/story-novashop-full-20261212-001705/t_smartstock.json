@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "diagram_type": "tree",
+ "layout": {
+  "direction": "right"
+ },
+ "meta": {
+  "title": "المخزون الذكي",
+  "locale": "ar",
+  "output": "t_smartstock.html",
+  "quality_profile": "showcase"
+ },
+ "nodes": [
+  {
+   "id": "root",
+   "label": "المخزون الذكي",
+   "sublabel": "تنبؤ الطلب وأوامر الشراء"
+  },
+  {
+   "id": "s0",
+   "label": "تنبؤ الطلب",
+   "sublabel": "يقدّر البرنامج ما ستحتاجه من سجل مبيعاتك.",
+   "parent": "root"
+  },
+  {
+   "id": "s1",
+   "label": "أوامر الشراء",
+   "sublabel": "حوّل الاقتراح إلى أمر شراء جاهز للمورد.",
+   "parent": "root"
+  },
+  {
+   "id": "s2",
+   "label": "الأرقام التسلسلية",
+   "sublabel": "تتبّع كل قطعة برقمها من الشراء إلى البيع.",
+   "parent": "root"
+  },
+  {
+   "id": "s3",
+   "label": "حزم المنتجات",
+   "sublabel": "اجمع أصنافاً في حزمة تباع بسعر واحد.",
+   "parent": "root"
+  }
+ ]
+}
